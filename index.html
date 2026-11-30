@@ -1,318 +1,171 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Highwater Advisory — Fractional CTO &amp; Technology Leadership</title>
-<meta name="description" content="Fractional CTO, technology leadership and AI-adoption advisory for startups and PE-backed technology businesses. Based on the Camel Estuary, Cornwall.">
+<title>Highwater Advisory — Gordon Weir · Technology strategy, board advice and fractional CTO</title>
+<meta name="description" content="Gordon Weir, Director of Highwater Advisory and Partner at Rational Partners. Board-level technology advice, fractional CTO, technology audits and due diligence for fintech, wealth and regulated businesses. 20+ years running technology at Merrill Lynch, UBS and InvestCloud.">
+<meta property="og:title" content="Highwater Advisory — Gordon Weir">
+<meta property="og:description" content="Senior technology voice for boards, founders and investors: tech strategy, organisation design, AI adoption, product discovery, audits and due diligence.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://highwateradvisory.co.uk/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#12222E;
-    --ink-soft:#3E5566;
-    --chart:#F2ECD9;
-    --chart-line:#CBC0A0;
-    --sea:#2F6B72;
-    --brass:#A9752E;
-    --foam:#FBF9F2;
-    --card-border: rgba(18,34,46,0.14);
-    color-scheme: light;
+    --ink:#12222E; --ink-soft:#3E5566; --chart:#F2ECD9; --sea:#2F6B72;
+    --brass:#A9752E; --foam:#FBF9F2; --card-border:rgba(18,34,46,0.14);
+    color-scheme:light;
   }
   @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --ink:#EDEFEE;
-      --ink-soft:#A9BAC4;
-      --chart:#0D1B24;
-      --chart-line:#1E3542;
-      --sea:#7FC2C9;
-      --brass:#D6A25C;
-      --foam:#0F212C;
-      --card-border: rgba(237,239,238,0.14);
+    :root{
+      --ink:#EDEFEE; --ink-soft:#A9BAC4; --chart:#0D1B24; --sea:#7FC2C9;
+      --brass:#D6A25C; --foam:#0F212C; --card-border:rgba(237,239,238,0.14);
+      color-scheme:dark;
     }
-  }
-  :root[data-theme="dark"]{
-    --ink:#EDEFEE;
-    --ink-soft:#A9BAC4;
-    --chart:#0D1B24;
-    --chart-line:#1E3542;
-    --sea:#7FC2C9;
-    --brass:#D6A25C;
-    --foam:#0F212C;
-    --card-border: rgba(237,239,238,0.14);
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    position:relative;
-    background:var(--chart);
-    color:var(--ink);
-    font-family:"IBM Plex Sans", -apple-system, sans-serif;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  /* ---- chart background: the Camel Estuary / Padstow harbour, Admiralty-style ---- */
-  .chart-bg{
-    position:absolute; inset:0; z-index:-1;
-    overflow:hidden; pointer-events:none;
-  }
-  .chart-bg svg{ width:100%; height:100%; display:block; }
-  .chart-land{
-    fill:var(--ink); fill-opacity:0.055;
-    stroke:var(--ink); stroke-width:2.2; stroke-opacity:0.2;
-  }
-  .chart-sandbank{
-    fill:var(--brass); fill-opacity:0.16;
-    stroke:var(--brass); stroke-width:1.4; stroke-opacity:0.32;
-    stroke-dasharray:3 3;
-  }
-  .chart-contour{ fill:none; stroke:var(--chart-line); stroke-width:1.2; stroke-opacity:0.45; }
-  .chart-fairway{ fill:none; stroke:var(--sea); stroke-width:1.4; stroke-dasharray:2 7; stroke-opacity:0.3; }
-  .chart-mark{ fill:var(--ink); fill-opacity:0.35; }
-  .chart-sounding{
-    font-family:"IBM Plex Mono", monospace; font-size:13px;
-    fill:var(--ink-soft); fill-opacity:0.38;
-  }
-  .chart-label{
-    font-family:"IBM Plex Mono", monospace; font-size:15px; letter-spacing:0.12em;
-    fill:var(--sea); fill-opacity:0.45;
-  }
-  img{max-width:100%;}
+  body{margin:0; background:var(--chart); color:var(--ink);
+    font-family:"IBM Plex Sans",-apple-system,sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
   a{color:inherit;}
   .wrap{max-width:1080px; margin:0 auto; padding-inline:24px;}
-  h1,h2,h3{
-    font-family:"Fraunces", Georgia, serif;
-    font-weight:500;
-    text-wrap:balance;
-    margin:0;
-    color:var(--ink);
-  }
-  .eyebrow{
-    font-family:"IBM Plex Mono", monospace;
-    font-size:0.78rem;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--sea);
-  }
-  .lede{
-    font-size:1.15rem;
-    color:var(--ink-soft);
-    max-width:52ch;
-  }
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif; font-weight:500; text-wrap:balance; margin:0; color:var(--ink);}
+  .eyebrow{font-family:"IBM Plex Mono",monospace; font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--sea);}
+  .lede{font-size:1.15rem; color:var(--ink-soft); max-width:58ch;}
 
-  /* ---- header ---- */
-  header{
-    position:sticky; top:0; z-index:20;
-    background:color-mix(in srgb, var(--chart) 88%, transparent);
-    backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--card-border);
-  }
-  .nav{
-    display:flex; align-items:center; justify-content:space-between;
-    padding-block:14px;
-    flex-wrap:wrap;
-    gap:12px;
-  }
+  header{position:sticky; top:0; z-index:20; background:color-mix(in srgb,var(--chart) 90%,transparent);
+    backdrop-filter:blur(6px); border-bottom:1px solid var(--card-border);}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding-block:14px; flex-wrap:wrap; gap:12px;}
   .brand{display:flex; align-items:center; gap:10px; text-decoration:none;}
-  .brand svg{width:34px; height:34px; flex-shrink:0;}
-  .brand-word{
-    font-family:"Fraunces", serif; font-size:1.15rem; font-weight:500; letter-spacing:0.01em;
-  }
-  nav.links{display:flex; gap:22px; flex-wrap:wrap;}
-  nav.links a{
-    font-size:0.92rem; text-decoration:none; color:var(--ink-soft);
-    border-bottom:1px solid transparent;
-  }
-  nav.links a:hover{ color:var(--sea); border-bottom-color:var(--sea); }
+  .brand svg{width:32px; height:32px; flex-shrink:0;}
+  .brand-word{font-family:"Fraunces",serif; font-size:1.15rem; font-weight:500;}
+  nav.links{display:flex; gap:20px; flex-wrap:wrap;}
+  nav.links a{font-size:0.9rem; text-decoration:none; color:var(--ink-soft); border-bottom:1px solid transparent;}
+  nav.links a:hover{color:var(--sea); border-bottom-color:var(--sea);}
 
-  /* ---- hero ---- */
-  .hero{
-    padding-block: 72px 56px;
-  }
-  .hero .wrap{
-    display:grid; grid-template-columns: 1.3fr 0.9fr; gap:48px; align-items:center;
-  }
-  .hero h1{ font-size:clamp(2.4rem, 5vw, 3.6rem); margin-block:14px 18px; }
-  .hero .eyebrow{margin-bottom:2px;}
-  .cta-row{ display:flex; gap:14px; margin-top:28px; flex-wrap:wrap; }
-  .btn{
-    display:inline-flex; align-items:center; gap:8px;
-    padding:12px 22px; border-radius:2px;
-    font-family:"IBM Plex Mono", monospace; font-size:0.85rem; letter-spacing:0.03em;
-    text-decoration:none; border:1px solid var(--ink);
-    transition:transform .15s ease;
-  }
-  .btn:hover{ transform:translateY(-1px); }
-  .btn.primary{ background:var(--ink); color:var(--foam); }
-  .btn.ghost{ background:transparent; color:var(--ink); }
+  .hero{padding-block:80px 64px;}
+  .hero .wrap{display:grid; grid-template-columns:1.35fr 0.85fr; gap:48px; align-items:center;}
+  .hero h1{font-size:clamp(2.4rem,5vw,3.6rem); margin-block:14px 20px; line-height:1.1;}
+  .hero .who{margin-top:18px; font-size:1rem; color:var(--ink-soft); max-width:58ch;}
+  .hero .who b{color:var(--ink); font-weight:600;}
+  .cta-row{display:flex; gap:14px; margin-top:30px; flex-wrap:wrap;}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:2px;
+    font-family:"IBM Plex Mono",monospace; font-size:0.85rem; letter-spacing:0.03em; text-decoration:none;
+    border:1px solid var(--ink); transition:transform .15s ease;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn.primary{background:var(--ink); color:var(--foam);}
+  .btn.ghost{background:transparent; color:var(--ink);}
+  .compass-wrap{display:flex; justify-content:center;}
+  .compass-wrap svg{width:min(260px,75%); height:auto;}
 
-  .compass-wrap{ display:flex; justify-content:center; }
-  .compass-wrap svg{ width:min(280px, 80%); height:auto; }
+  section{padding-block:68px;}
+  section + section{border-top:1px solid var(--card-border);}
+  .section-head{margin-bottom:36px; max-width:62ch;}
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.2rem); margin-block:8px 12px;}
 
-  /* ---- section shells ---- */
-  section{ padding-block:64px; }
-  section + section{ border-top:1px solid var(--card-border); }
-  .section-head{ margin-bottom:36px; max-width:60ch; }
-  .section-head h2{ font-size:clamp(1.6rem,3vw,2.1rem); margin-bottom:10px; }
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:1px;
+    background:var(--card-border); border:1px solid var(--card-border);}
+  .cell{background:var(--foam); padding:28px 26px; display:flex; flex-direction:column; gap:10px;}
+  .cell .num{font-family:"IBM Plex Mono",monospace; font-size:0.8rem; color:var(--brass);}
+  .cell h3{font-size:1.2rem; font-weight:600;}
+  .cell p{color:var(--ink-soft); font-size:0.97rem; margin:0;}
 
-  /* ---- services ---- */
-  .service-grid{
-    display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:1px;
-    background:var(--card-border);
-    border:1px solid var(--card-border);
-  }
-  .service{
-    background:var(--foam); padding:26px 24px;
-    display:flex; flex-direction:column; gap:10px;
-  }
-  .service .num{
-    font-family:"IBM Plex Mono", monospace; font-size:0.8rem; color:var(--brass);
-  }
-  .service h3{ font-family:"Fraunces", serif; font-size:1.15rem; font-weight:600; }
-  .service p{ color:var(--ink-soft); font-size:0.95rem; margin:0; }
+  .engage{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:24px;}
+  .engage-card{border-top:2px solid var(--brass); padding-top:16px;}
+  .engage-card h3{font-size:1.15rem; margin-bottom:8px;}
+  .engage-card p{color:var(--ink-soft); font-size:0.95rem; margin:0;}
+  .note{margin-top:36px; padding:22px 24px; background:var(--foam); border:1px solid var(--card-border);
+    color:var(--ink-soft); font-size:0.97rem; max-width:80ch;}
+  .note b{color:var(--ink);}
+  .note a{color:var(--sea);}
 
-  /* ---- sectors ---- */
-  .sector-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
-  .sector-card{
-    border:1px solid var(--card-border); background:var(--foam);
-    padding:30px 28px; position:relative;
-  }
-  .sector-card .tag{
-    font-family:"IBM Plex Mono", monospace; font-size:0.72rem; letter-spacing:0.1em;
-    color:var(--sea); text-transform:uppercase; display:block; margin-bottom:10px;
-  }
-  .sector-card h3{ font-size:1.35rem; margin-bottom:10px; }
-  .sector-card p{ color:var(--ink-soft); margin:0; }
+  .principle-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:30px;}
+  .principle h3{font-size:1.08rem; margin-bottom:8px;}
+  .principle p{color:var(--ink-soft); font-size:0.96rem; margin:0;}
+  .principle .mark{font-family:"Fraunces",serif; font-style:italic; font-size:1.8rem; color:var(--sea); line-height:1;}
 
-  /* ---- approach ---- */
-  .principle-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:28px; }
-  .principle .mark{ font-family:"Fraunces", serif; font-style:italic; font-size:1.8rem; color:var(--sea); }
-  .principle h3{ font-size:1.05rem; margin-block:6px 8px; }
-  .principle p{ color:var(--ink-soft); font-size:0.95rem; margin:0; }
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:26px; margin-bottom:44px;}
+  .stat{border-left:2px solid var(--brass); padding-left:14px;}
+  .stat b{display:block; font-family:"Fraunces",serif; font-size:1.7rem; font-weight:500;}
+  .stat span{color:var(--ink-soft); font-size:0.9rem;}
+  .record{display:grid; grid-template-columns:repeat(2,1fr); gap:22px 40px;}
+  @media (max-width:760px){ .record{grid-template-columns:1fr;} }
+  .record div{padding-bottom:18px; border-bottom:1px solid var(--card-border);}
+  .record h3{font-size:1.05rem; margin-bottom:4px;}
+  .record .role{font-family:"IBM Plex Mono",monospace; font-size:0.76rem; color:var(--sea); letter-spacing:0.04em; display:block; margin-bottom:8px;}
+  .record p{margin:0; color:var(--ink-soft); font-size:0.95rem;}
 
-  /* ---- about ---- */
-  .about-grid{ display:grid; grid-template-columns: 1.4fr 1fr; gap:40px; align-items:start; }
-  .stat-list{ display:flex; flex-direction:column; gap:18px; }
-  .stat{ border-left:2px solid var(--brass); padding-left:14px; }
-  .stat b{ display:block; font-family:"Fraunces", serif; font-size:1.5rem; }
-  .stat span{ color:var(--ink-soft); font-size:0.88rem; }
+  .about-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:48px; align-items:start;}
+  .about-grid p{color:var(--ink-soft); font-size:1.05rem; margin:0 0 14px; max-width:64ch;}
+  .side h3{font-size:1rem; margin-bottom:10px; font-family:"IBM Plex Mono",monospace; font-weight:500;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--sea); font-size:0.78rem;}
+  .side ul{list-style:none; margin:0 0 26px; padding:0;}
+  .side li{padding:8px 0; border-bottom:1px solid var(--card-border); font-size:0.93rem; color:var(--ink-soft);}
+  .side li b{color:var(--ink); font-weight:600;}
 
-  /* ---- contact ---- */
-  .contact-box{
-    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;
-  }
-  .contact-box a.email{
-    font-family:"Fraunces", serif; font-size:1.6rem; text-decoration:none; color:var(--ink);
-    border-bottom:1px solid var(--brass);
-  }
+  .contact-box{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;}
+  .contact-box a.email{font-family:"Fraunces",serif; font-size:clamp(1.3rem,3vw,1.8rem); text-decoration:none;
+    color:var(--ink); border-bottom:1px solid var(--brass); word-break:break-all;}
+  .contact-links{display:flex; gap:20px; margin-top:18px; font-family:"IBM Plex Mono",monospace; font-size:0.85rem;}
+  .contact-links a{color:var(--sea);}
 
-  footer{
-    padding-block:32px; border-top:1px solid var(--card-border);
-    font-family:"IBM Plex Mono", monospace; font-size:0.78rem; color:var(--ink-soft);
-  }
-  footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  footer{padding-block:30px; border-top:1px solid var(--card-border);
+    font-family:"IBM Plex Mono",monospace; font-size:0.75rem; color:var(--ink-soft);}
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px 24px;}
 
-  @media (max-width: 760px){
-    .hero .wrap{ grid-template-columns:1fr; }
-    .compass-wrap{ order:-1; }
-    .about-grid{ grid-template-columns:1fr; }
+  @media (max-width:760px){
+    .hero{padding-block:48px 44px;}
+    .hero .wrap{grid-template-columns:1fr;}
+    .compass-wrap{display:none;}
+    .about-grid{grid-template-columns:1fr;}
+    nav.links{gap:14px;}
+    nav.links a{font-size:0.85rem;}
   }
 </style>
 </head>
 <body>
 
-<div class="chart-bg" aria-hidden="true">
-  <svg viewBox="0 0 1600 5200" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
-    <!-- West bank: Stepper Point / Padstow, winding down the full page -->
-    <path class="chart-land" d="M0,210 C110,165 250,225 370,180 C450,150 520,125 580,145 C615,158 622,190 598,222
-      C572,255 548,268 566,300 C592,344 648,352 682,392 C654,438 604,466 622,516 C640,566 592,606 606,656
-      C620,706 574,746 588,796 C598,838 566,882 576,930 C586,984 548,1030 566,1090 C584,1150 630,1190 610,1250
-      C592,1305 546,1340 566,1400 C584,1455 632,1490 616,1550 C600,1608 552,1648 572,1710 C590,1765 636,1800 618,1862
-      C602,1918 556,1958 574,2020 C592,2078 636,2115 616,2178 C598,2235 552,2272 570,2335 C588,2390 630,2425 612,2488
-      C594,2545 550,2582 568,2645 C586,2700 626,2735 608,2798 C592,2853 550,2890 566,2952 C582,3008 620,3042 604,3105
-      C588,3160 548,3196 564,3258 C580,3312 616,3346 602,3408 C588,3462 550,3498 564,3560 C578,3614 612,3648 600,3710
-      C586,3764 550,3800 562,3862 C574,3915 606,3948 596,4010 C586,4062 552,4098 562,4160 C572,4212 602,4246 594,4308
-      C586,4360 555,4395 564,4456 C573,4508 600,4540 594,4600 C588,4650 560,4690 568,4750 C575,4800 600,4830 596,4890
-      C592,4940 566,4975 574,5030 L578,5200 L0,5200 Z"/>
-    <!-- East bank: Pentire Point / Rock, winding down the full page -->
-    <path class="chart-land" d="M1600,210 C1486,165 1360,222 1244,180 C1162,152 1084,124 1004,148 C966,162 936,180 906,196
-      C878,214 858,248 886,282 C914,316 954,330 934,374 C914,418 872,448 892,498 C912,548 952,586 936,636
-      C920,686 880,726 900,776 C916,820 952,864 942,916 C932,970 970,1015 954,1075 C938,1132 900,1170 918,1228
-      C934,1282 972,1315 958,1375 C942,1432 906,1470 922,1530 C938,1585 974,1620 960,1682 C944,1738 908,1775 922,1836
-      C936,1892 968,1928 954,1990 C938,2046 906,2082 918,2144 C932,2200 966,2235 954,2298 C940,2354 908,2390 920,2452
-      C934,2508 966,2542 954,2604 C940,2660 908,2696 918,2758 C932,2814 962,2848 952,2910 C940,2966 910,3002 920,3064
-      C932,3120 960,3153 950,3216 C938,3272 910,3306 918,3368 C928,3422 954,3454 946,3516 C936,3570 910,3604 918,3666
-      C928,3720 952,3752 944,3814 C934,3868 910,3900 916,3962 C924,4014 946,4046 940,4108 C932,4160 910,4192 916,4254
-      C924,4306 944,4336 938,4396 C930,4448 908,4480 914,4542 C922,4592 942,4622 936,4682 C928,4732 908,4764 914,4824
-      C920,4874 938,4904 932,4964 C926,5010 910,5044 916,5100 L920,5200 L1600,5200 Z"/>
-
-    <!-- Doom Bar sandbank, at the mouth — unlabelled, ambient only -->
-    <path class="chart-sandbank" d="M700,268 C750,254 812,258 848,286 C880,310 868,332 826,336 C782,340 726,330 696,306 C680,292 682,276 700,268 Z"/>
-
-    <!-- Offshore depth contours, confined to the open water above the fold -->
-    <path class="chart-contour" d="M-20,70 C200,40 420,95 640,55 C860,15 1080,70 1300,35 C1420,18 1520,40 1620,25"/>
-    <path class="chart-contour" d="M-20,130 C220,100 440,150 660,115 C880,80 1100,125 1320,95 C1440,80 1540,100 1620,90"/>
-
-    <!-- Recommended channel / fairway, threading the whole length of the page -->
-    <path class="chart-fairway" d="M780,150 C770,400 800,650 770,900 C740,1200 800,1500 770,1800 C740,2100 800,2400 770,2700
-      C740,3000 800,3300 770,3600 C740,3900 800,4200 770,4500 C750,4750 790,4950 780,5200"/>
-
-    <!-- Daymark, Stepper Point -->
-    <polygon class="chart-mark" points="572,158 584,158 578,138"/>
-
-    <!-- Soundings and place labels — kept to the open-water strip above the main content, never under body copy -->
-    <text class="chart-sounding" x="120" y="90">14</text>
-    <text class="chart-sounding" x="420" y="55">22</text>
-    <text class="chart-sounding" x="1350" y="95">31</text>
-    <text class="chart-sounding" x="700" y="60">9</text>
-    <text class="chart-label" x="130" y="130">STEPPER POINT</text>
-    <text class="chart-label" x="1230" y="130">PENTIRE POINT</text>
-  </svg>
-</div>
-
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top">
+    <a class="brand" href="#top" aria-label="Highwater Advisory home">
       <svg viewBox="0 0 120 120" aria-hidden="true">
-        <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2" opacity="0.55" style="color:var(--ink)"/>
+        <circle cx="60" cy="60" r="54" fill="none" stroke="var(--ink)" stroke-width="2" opacity="0.55"/>
         <polygon points="60,14 78.4,41.6 106,60 78.4,78.4 60,106 41.6,78.4 14,60 41.6,41.6" fill="var(--ink)"/>
-        <circle cx="60" cy="60" r="7" fill="var(--foam)"/>
-        <circle cx="60" cy="60" r="7" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+        <circle cx="60" cy="60" r="7" fill="var(--foam)" stroke="var(--ink)" stroke-width="1.5"/>
       </svg>
       <span class="brand-word">Highwater Advisory</span>
     </a>
     <nav class="links">
-      <a href="#services">Services</a>
-      <a href="#ai-adoption">AI Adoption</a>
-      <a href="#sectors">Who I Work With</a>
-      <a href="#approach">Approach</a>
+      <a href="#help">How I help</a>
+      <a href="#engage">Working together</a>
+      <a href="#record">Track record</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
+<main>
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="eyebrow">50.5417° N, 4.9319° W — Padstow &amp; Rock, Cornwall</span>
-      <h1>Steady technical<br>command, on call.</h1>
-      <p class="lede">Fractional CTO and technology &amp; engineering leadership for startups and PE-backed technology businesses — brought in when the tide turns and the organization needs a hand that's held the wheel before.</p>
+      <span class="eyebrow">Technology strategy · Board advice · Fractional CTO</span>
+      <h1>Know where to move.<br>Then accelerate.</h1>
+      <p class="lede">I help boards, founders and investors make the big technology calls — what to build, buy, fix or kill — and build the organisations that actually deliver them.</p>
+      <p class="who">I'm <b>Gordon Weir</b>: 20+ years running technology in banking and wealth at Merrill Lynch, UBS and, most recently, as CTO at InvestCloud, a PE-backed wealthtech with 300+ engineers. Straight-talking; I say what needs saying.</p>
       <div class="cta-row">
-        <a class="btn primary" href="mailto:gordon.j.weir@gmail.com?subject=Highwater%20Advisory%20—%20let's%20talk">Start a conversation →</a>
-        <a class="btn ghost" href="#services">See where I help</a>
+        <a class="btn primary" href="mailto:gordon@highwateradvisory.co.uk?subject=Highwater%20Advisory%20%E2%80%94%20let%27s%20talk">Start a conversation →</a>
+        <a class="btn ghost" href="#help">How I help</a>
       </div>
     </div>
     <div class="compass-wrap">
       <svg viewBox="0 0 200 200" aria-hidden="true">
         <circle cx="100" cy="100" r="92" fill="none" stroke="var(--ink)" stroke-width="1" opacity="0.35"/>
         <circle cx="100" cy="100" r="70" fill="none" stroke="var(--ink)" stroke-width="1" opacity="0.25"/>
-        <polygon points="100,24 130.7,69.3 176,100 130.7,130.7 100,176 69.3,130.7 24,100 69.3,69.3"
-                 fill="none" stroke="var(--ink)" stroke-width="1.5" opacity="0.5"/>
+        <polygon points="100,24 130.7,69.3 176,100 130.7,130.7 100,176 69.3,130.7 24,100 69.3,69.3" fill="none" stroke="var(--ink)" stroke-width="1.5" opacity="0.5"/>
         <polygon points="100,40 115,85 100,100 85,85" fill="var(--brass)"/>
         <polygon points="100,160 115,115 100,100 85,115" fill="var(--ink)" opacity="0.75"/>
         <polygon points="40,100 85,85 100,100 85,115" fill="var(--ink)" opacity="0.55"/>
@@ -324,93 +177,74 @@
   </div>
 </section>
 
-<section id="services">
+<section id="help">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Chart legend</span>
-      <h2>Where I help</h2>
-      <p class="lede">Six ways to bring in senior technology leadership without carrying the full-time overhead. AI and agentic delivery threads through several of these — <a href="#ai-adoption">more on that below</a>.</p>
+      <span class="eyebrow">How I help</span>
+      <h2>What I do</h2>
+      <p class="lede">I work with fintech, wealth and other regulated businesses, from growth-stage startups to established institutions, and with the investors behind them.</p>
     </div>
-    <div class="service-grid">
-      <div class="service">
+    <div class="grid">
+      <div class="cell">
         <span class="num">01</span>
-        <h3>Fractional CTO</h3>
-        <p>Hands-on executive technology leadership — owning strategy, delivery and the engineering organization on a committed, part-time basis.</p>
+        <h3>Technology strategy</h3>
+        <p>I help you decide what to build, buy, fix or kill. I modernise large, regulated legacy platforms step by step while the business keeps running, as I did at UBS, Merrill Lynch and InvestCloud.</p>
       </div>
-      <div class="service">
+      <div class="cell">
         <span class="num">02</span>
-        <h3>Organization design &amp; scaling</h3>
-        <p>Building and rebuilding engineering teams of tens to hundreds of people, on-shore, near-shore and offshore, without losing speed or morale.</p>
+        <h3>Organisation design</h3>
+        <p>I structure teams and processes that deliver as you scale: onshore, nearshore and offshore, at every level, with no key-person dependencies.</p>
       </div>
-      <div class="service">
+      <div class="cell">
         <span class="num">03</span>
-        <h3>Technology strategy &amp; modernization</h3>
-        <p>Setting the roadmap for legacy and modern platforms alike, including early, practical adoption of AI-assisted and agentic software delivery — <a href="#ai-adoption">more below</a>.</p>
+        <h3>AI adoption</h3>
+        <p>I've applied AI hands-on to software development, operations and internal processes. I find the real constraint first, then put AI where it pays, not where it's fashionable.</p>
       </div>
-      <div class="service">
+      <div class="cell">
         <span class="num">04</span>
-        <h3>Engineering health &amp; metrics</h3>
-        <p>DORA and beyond — the instrumentation to track real delivery progress, not vanity numbers, and to show a board what's actually improving.</p>
+        <h3>An independent view</h3>
+        <p>I advise boards on technology, and I run technology audits and due diligence for investors. I give you an honest read on technology risk, delivery health and what the plan will really take.</p>
       </div>
-      <div class="service">
+      <div class="cell">
         <span class="num">05</span>
-        <h3>Technical due diligence</h3>
-        <p>Pre- and post-investment assessment of engineering organizations, platforms and technical risk — informed by direct involvement in technical due diligence for M&amp;A activity, and two decades of pattern-recognition for what a healthy engineering organization looks like, and what doesn't.</p>
+        <h3>Product discovery &amp; strategy</h3>
+        <p>I run software product discovery and find market fit. I establish what customers actually need before you spend money building it, then shape the product strategy around it.</p>
       </div>
-      <div class="service">
+      <div class="cell">
         <span class="num">06</span>
-        <h3>Coaching &amp; team building</h3>
-        <p>Coaching engineering leaders and teams — from first-line managers to the C-suite — built on twenty years of running the training room, not just the org chart.</p>
+        <h3>Modern software delivery</h3>
+        <p>I bring lean, agile and modern engineering practice, and I use DORA metrics to prove what's improving. I coach CTOs and engineering leaders, and I built Merrill Lynch's delivery training practice, which trained 1,000+ engineers.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="ai-adoption">
+<section id="engage">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Where the tide is heading</span>
-      <h2>AI adoption, deliberately</h2>
-      <p class="lede">AI-assisted and agentic software delivery is moving from experiment to expectation. Adopting it well means three things moving together — the engineering floor, the guardrails, and the boardroom case for where to invest.</p>
+      <span class="eyebrow">Working together</span>
+      <h2>I take on a select number of roles</h2>
+      <p class="lede">I keep my commitments few and give each one my full attention.</p>
     </div>
-    <div class="principle-row">
-      <div class="principle">
-        <span class="mark">“</span>
-        <h3>Practical adoption</h3>
-        <p>Bringing AI-assisted and agentic delivery into how engineering teams actually build — tooling choices, workflow redesign, and the metrics to show whether it's genuinely helping, not just changing what the work looks like.</p>
+    <div class="engage">
+      <div class="engage-card">
+        <h3>Non-executive &amp; advisory board roles</h3>
+        <p>I join the boards of software, fintech and wealthtech businesses as their senior technology voice.</p>
       </div>
-      <div class="principle">
-        <span class="mark">“</span>
-        <h3>Governance &amp; risk</h3>
-        <p>Agentic systems need accountability, not just speed. Building the review points, guardrails and audit trail that let an organization move fast on AI without losing control of what it's shipping.</p>
+      <div class="engage-card">
+        <h3>Fractional CTO</h3>
+        <p>I lead technology part-time for scale-ups that need senior leadership before, or instead of, a full-time hire.</p>
       </div>
-      <div class="principle">
-        <span class="mark">“</span>
-        <h3>Strategic investment</h3>
-        <p>Helping leadership and boards decide where AI adoption actually pays off — separating genuine productivity gains from hype, and sequencing investment so it compounds rather than fragments.</p>
+      <div class="engage-card">
+        <h3>Technology audits</h3>
+        <p>I assess your platform, delivery and engineering organisation independently, and give you a clear plan for what to do next.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="sectors">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Who I work with</span>
-      <h2>Two kinds of crew</h2>
-    </div>
-    <div class="sector-grid">
-      <div class="sector-card">
-        <span class="tag">Startups</span>
-        <h3>Early- and growth-stage companies</h3>
-        <p>For teams that need senior technology leadership before they need — or can justify — a full-time CTO. I set technical direction, build the founding engineering team, get product shipping, and hand over cleanly once you've outgrown fractional.</p>
-      </div>
-      <div class="sector-card">
-        <span class="tag">PE-backed &amp; portfolio companies</span>
-        <h3>Investors and portfolio leadership</h3>
-        <p>Technical diligence ahead of a deal, and hands-on leadership after it: modernizing platforms, right-sizing engineering cost, and building the metrics a board can trust — informed by years running technology at real budget and headcount scale inside a PE-backed platform business, including direct involvement in technical due diligence for M&amp;A activity.</p>
+      <div class="engage-card">
+        <h3>Technical due diligence</h3>
+        <p>I run buy-side and sell-side technology diligence for investors and the companies they back.</p>
       </div>
     </div>
+    <p class="note"><b>Highwater Advisory and Rational Partners.</b> I run Highwater Advisory, my own advisory practice. I'm also a Partner at <a href="https://rational.partners" target="_blank" rel="noopener">Rational Partners</a>, a collective of fractional CTOs and CPOs, and I deliver some fractional CTO, audit and due-diligence work through them. Either way, email me and I'll set it up the right way.</p>
   </div>
 </section>
 
@@ -418,24 +252,61 @@
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">How I work</span>
-      <h2>Fractional, not part-time</h2>
-      <p class="lede">A fractional engagement should feel like a committed crew member, not an occasional visitor.</p>
+      <h2>Find the constraint first</h2>
+      <p class="lede">Teams rarely lose time writing code. They lose it to unclear requirements, hand-offs, testing, approvals and organisational friction. Speed up the wrong step and nothing changes, so I find the step that's holding you back and fix that first.</p>
     </div>
     <div class="principle-row">
       <div class="principle">
-        <span class="mark">“</span>
-        <h3>Presence over hours</h3>
-        <p>A regular, predictable cadence each week — not a day dropped in whenever it's convenient. The team knows when to expect me and can plan around it.</p>
+        <span class="mark">i.</span>
+        <h3>Evidence over opinion</h3>
+        <p>I work from DORA and flow metrics and from operational and organisational measures, backed by years of running these functions myself.</p>
       </div>
       <div class="principle">
-        <span class="mark">“</span>
-        <h3>Outcomes, not timesheets</h3>
-        <p>Judged on what's shipped, unblocked and decided — not on hours logged. That's the conversation worth having with a board or a founder.</p>
+        <span class="mark">ii.</span>
+        <h3>Change without disruption</h3>
+        <p>I modernise incrementally and keep the business running. In regulated financial services, a big-bang rewrite is rarely an option.</p>
       </div>
       <div class="principle">
-        <span class="mark">“</span>
-        <h3>Built to hand over</h3>
-        <p>Every engagement aims at making itself unnecessary — a stronger team, clearer strategy, and metrics that outlast the engagement.</p>
+        <span class="mark">iii.</span>
+        <h3>Your leaders, your decisions</h3>
+        <p>I help your people make better calls, faster, and I leave your organisation stronger, not dependent on me.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="record">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Track record</span>
+      <h2>Modernising platforms, and the way teams build them</h2>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>300+</b><span>engineers led across the US, UK, Europe and India</span></div>
+      <div class="stat"><b>60m</b><span>accounts on the corporate actions platform I replaced at Merrill Lynch</span></div>
+      <div class="stat"><b>300%+</b><span>more change throughput at Merrill Lynch, on a ~40% smaller budget</span></div>
+      <div class="stat"><b>1,000+</b><span>engineers trained in the delivery practice I built</span></div>
+    </div>
+    <div class="record">
+      <div>
+        <h3>InvestCloud</h3>
+        <span class="role">CTO, APL Business · SVP Product Engineering · 2020–2026</span>
+        <p>Led the architectural modernisation of the core wealth platform ($4.1T AUM, 11M+ accounts): 50% more scale and throughput, and 30% higher feature throughput year on year. Rolled out AI and agentic development, tracked through engineering KPIs.</p>
+      </div>
+      <div>
+        <h3>Bank of America Merrill Lynch</h3>
+        <span class="role">Head of Securities Operations Technology, Americas · 2011–2016</span>
+        <p>Led 200+ engineers running systems that process $1T a day. Took release cadence from quarterly to on-demand, and ran annual DevCons for over 2,000 engineers.</p>
+      </div>
+      <div>
+        <h3>UBS</h3>
+        <span class="role">Head of Securities Operations IT, EMEA · 2005–2011</span>
+        <p>Ran SSE-NG, one of the investment bank's largest programmes: replaced the mainframe equities settlement platform, grew it to settle in 76 markets, and built a new sub-ledger.</p>
+      </div>
+      <div>
+        <h3>Digital Asset &amp; Ninth Wave</h3>
+        <span class="role">Head of Delivery · VP Product · 2016–2020</span>
+        <p>Scaled Digital Asset from under 20 to 140+ people as part of its senior leadership team, and won a major contract by delivering a ledger prototype to the client's board in under two months. Built the product organisation at open-banking startup Ninth Wave.</p>
       </div>
     </div>
   </div>
@@ -445,25 +316,23 @@
   <div class="wrap about-grid">
     <div>
       <span class="eyebrow">About</span>
-      <h2 style="margin-top:8px; margin-bottom:16px;">Gordon Weir</h2>
-      <p class="lede" style="max-width:64ch;">
-        Twenty years leading technology and engineering across banking, capital markets and wealth management —
-        from Merrill Lynch and UBS to early-stage and PE-backed platform businesses. Currently Chief Technology
-        Officer of a private-equity-backed wealth management technology platform, owning engineering, quality
-        assurance, technology operations and product development for a global team spanning the US, UK and India.
-      </p>
-      <p class="lede" style="max-width:64ch; margin-top:14px;">
-        A builder and organization designer, proven by KPIs rather than opinions — and, before any of that,
-        a Royal New Zealand Navy officer, which is where the compass on this page actually comes from.
-        Highwater Advisory is the practice through which that experience is available fractionally, to
-        founders and investors who need it before they need a full-time hire.
-      </p>
+      <h2 style="margin-block:8px 18px;">Gordon Weir</h2>
+      <p>I've spent more than 20 years in technology and delivery leadership across banking, capital markets, post-trade and wealth management. I've moved between global institutions and startups, and I've spent most of my career modernising large, regulated platforms that the business depended on every day.</p>
+      <p>Alongside those executive roles I've advised growth-stage companies across fintech, wealth and other regulated industries since 2019. I run that work through Highwater Advisory as its Director, and I'm a Partner at Rational Partners.</p>
+      <p>I learned discipline early, as a Weapon Engineering Officer in the Royal New Zealand Navy, and I hold a degree in Electrical and Electronic Engineering from the University of Auckland. I'm based in Surrey and work across the UK, Europe and the US.</p>
     </div>
-    <div class="stat-list">
-      <div class="stat"><b>20+ yrs</b><span>Leading engineering &amp; technology organizations</span></div>
-      <div class="stat"><b>300+</b><span>Engineers led across US, UK and India</span></div>
-      <div class="stat"><b>$50M</b><span>Recurring TCO saved re-platforming post-trade systems</span></div>
-      <div class="stat"><b>1,000+</b><span>Engineers trained through an internal delivery practice</span></div>
+    <div class="side">
+      <h3>Advisory roles</h3>
+      <ul>
+        <li><b>Cutover</b> · Product Advisor, 2020–2024</li>
+        <li><b>Wealth Technologies</b> (acquired by MoneyLion) · Advisor, 2019–2022</li>
+        <li><b>Syccure</b> · Product Strategy Advisor, 2019–2020</li>
+      </ul>
+      <h3>Earlier</h3>
+      <ul>
+        <li><b>PwC</b> · Associate Director, 1999–2005</li>
+        <li><b>Royal New Zealand Navy</b> · Weapon Engineering Officer, 1990–1998</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -472,19 +341,25 @@
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Get in touch</span>
-      <h2>Let's plot a course</h2>
+      <h2>Let's talk</h2>
+      <p class="lede">Tell me what you're facing. I'll tell you straight how I can help, and if I'm not the right person, I'll say so and point you to someone who is.</p>
     </div>
     <div class="contact-box">
-      <a class="email" href="mailto:gordon.j.weir@gmail.com">gordon.j.weir@gmail.com</a>
-      <p class="lede" style="max-width:36ch; margin:0;">Based on the Camel Estuary, between Rock and Padstow, Cornwall — working with clients across the UK and US.</p>
+      <div>
+        <a class="email" href="mailto:gordon@highwateradvisory.co.uk">gordon@highwateradvisory.co.uk</a>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/gordonweir/" target="_blank" rel="noopener">LinkedIn →</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
-    <span>Highwater Advisory Limited · Company No. 17460038 · Cornwall, UK</span>
-    <span>50.5417° N, 4.9319° W</span>
+    <span>Highwater Advisory Limited · Registered in England and Wales, company no. 17460038<br>Registered office: Suite 3 Dukes House, 5 High Street, Windsor, Berkshire SL4 1LD</span>
+    <span>© 2026 Highwater Advisory Limited</span>
   </div>
 </footer>
 
